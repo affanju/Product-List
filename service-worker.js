@@ -1,4 +1,4 @@
-const CACHE_NAME = 'product-lookup-v2';
+const CACHE_NAME = 'product-lookup-v3';
 const ASSETS = [
   './',
   './index.html',

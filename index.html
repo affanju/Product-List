@@ -64,7 +64,7 @@
   .suggestions .tag{font-size:.7rem; font-weight:700; margin-right:6px; color:#8a8478;}
   .badge{
     display:inline-block; padding:2px 9px; border-radius:20px; font-size:.72rem;
-    font-weight:600; letter-spacing:.03em;
+    font-weight:600; letter-spacing:.03em; background:#e8e4da; color:#5a5547;
   }
   .badge.aldi{background:var(--aldi); color:#6b5000;}
   .badge.coles{background:var(--coles); color:var(--accent);}
@@ -162,6 +162,22 @@
     margin:0 20px 12px; padding:10px 14px; background:#fdf6e3; border:1px solid #ecdcae;
     border-radius:8px; font-size:.78rem; color:#6b5a2e;
   }
+  .add-btn{
+    display:block; width:100%; margin:0 0 14px; padding:13px; background:var(--accent);
+    color:#fff; border:none; border-radius:12px; font-size:.92rem; font-weight:700;
+    cursor:pointer; font-family:inherit;
+  }
+  .add-btn:active{opacity:.85;}
+  .form-error{
+    margin:0 20px 12px; padding:10px 14px; background:#fdecea; border:1px solid #f2c6c2;
+    border-radius:8px; font-size:.8rem; color:#a33; font-weight:600; display:none;
+  }
+  .form-error.show{display:block;}
+  .delete-btn{
+    display:block; width:calc(100% - 40px); margin:0 20px 20px; padding:12px;
+    background:none; border:1px solid #e0b0a8; border-radius:10px; font-size:.85rem;
+    color:#a33; cursor:pointer; font-family:inherit;
+  }
   .autosave-status{
     margin:0 20px 12px; font-size:.78rem; font-weight:600; color:#3d6b3d;
   }
@@ -228,38 +244,73 @@
 const products = [
 // ---- ALDI ----
 {customer:"ALDI", name:"Aldi Beef Meatloaf", code:"FG0260", barcodeLast4:"0260", unitBarcode:"4061463640260", gtin:"4069366189541", shelfLife:"BBD P+15", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"1 kg", waxPapers:"N", traySize:"150x220x70mm", trayColour:"Foil Tray", unitsPerTray:"1", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"PK1302", cartonWeight:"6.0 kg", flu:"1974", t1:"985.000", t2:"970.000", bizerbaTareG:"25", xray:"Meatloaf", handwrittenCode:"753856"},
-{customer:"ALDI", name:"FF Beef, Tomato & Mozzarella Meatballs", code:"FG2655", barcodeLast4:"2655", unitBarcode:"9339529002655", gtin:"9339529002655", shelfLife:"BBD P+17", allergens:"Sulphites, Soy, Milk", claims:"Gluten Free", netWeight:"400g", waxPapers:"N", traySize:"9x738mm", trayColour:"Clear", unitsPerTray:"20", unitsPerCarton:"9", labelPlacement:"RIGHT", cartonCode:"#PK1340", cartonWeight:"3.6 kg", flu:"2059", t1:"388.000", t2:"376.000", bizerbaTareG:"23", xray:"Meatballs 9x7", handwrittenCode:"691224"},
-{customer:"ALDI", name:"FF Korean BBQ Beef Burgers", code:"FG2709", barcodeLast4:"2709", unitBarcode:"9339529002709", gtin:"9339529002706", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"12", labelPlacement:"RIGHT", cartonCode:"#PK1299", cartonWeight:"5.4 kg", flu:"2117", t1:"436.500", t2:"423.000", bizerbaTareG:"21", xray:"Burger", handwrittenCode:"769829"},
-{customer:"ALDI", name:"ALDI Lamb Kofta", code:"FG6356", barcodeLast4:"6356", unitBarcode:"4061461956356", gtin:"4061463179906", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"LEFT", cartonCode:"#PK1288", cartonWeight:"5.4 kg", flu:"1810", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Lamb Kofta", handwrittenCode:"620572"},
-{customer:"ALDI", name:"ALDI Beef Kofta", code:"FG8232", barcodeLast4:"8232", unitBarcode:"4061462688232", gtin:"4069365122945", shelfLife:"BBD P+18", allergens:"Sulphites", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"LEFT", cartonCode:"#PK1288", cartonWeight:"5.4 kg", flu:"1927", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Beef Kofta", handwrittenCode:"689007"},
+{customer:"ALDI", name:"FF Beef, Tomato & Mozzarella Meatballs", code:"FG2655", barcodeLast4:"2655", unitBarcode:"9339529002655", gtin:"9339529002655", shelfLife:"BBD P+17", allergens:"Sulphites, Soy, Milk", claims:"Gluten Free", netWeight:"400g", waxPapers:"N", traySize:"9x7x38mm", trayColour:"Clear", unitsPerTray:"20", unitsPerCarton:"9", labelPlacement:"RIGHT", cartonCode:"#PK1340", cartonWeight:"3.6 kg", flu:"2039", t1:"388.000", t2:"376.000", bizerbaTareG:"23", xray:"Meatballs 9x7", handwrittenCode:"691224"},
+{customer:"ALDI", name:"FF Korean BBQ Beef Burgers", code:"FG2709", barcodeLast4:"2709", unitBarcode:"9339529002709", gtin:"19339529002706", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"450g", waxPapers:"Y x4", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"12", labelPlacement:"RIGHT", cartonCode:"#PK1299", cartonWeight:"5.4 kg", flu:"2117", t1:"436.500", t2:"423.000", bizerbaTareG:"21", xray:"Burger", handwrittenCode:"769829"},
+{customer:"ALDI", name:"ALDI Lamb Kofta", code:"FG6356", barcodeLast4:"6356", unitBarcode:"4061461956356", gtin:"4061463179906", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"LEFT", cartonCode:"#PK1288", cartonWeight:"5.4 kg", flu:"1810", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Lamb Kofta", handwrittenCode:"620572"},
+{customer:"ALDI", name:"ALDI Beef Kofta", code:"FG8232", barcodeLast4:"8232", unitBarcode:"4061462688232", gtin:"4069366569916", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"LEFT", cartonCode:"#PK1288", cartonWeight:"5.4 kg", flu:"1927", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Beef Kofta", handwrittenCode:"689007"},
 {customer:"ALDI", name:"Aldi Specially Selected Beef Garlic & Parsley Sausages", code:"FG3003", barcodeLast4:"3003", unitBarcode:"4069365123003", gtin:"4069365123300", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free", netWeight:"1 kg", waxPapers:"N", traySize:"9x7x60mm", trayColour:"Clear", unitsPerTray:"12", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"#PK1317", cartonWeight:"6 kg", flu:"2045", t1:"985.000", t2:"970.000", bizerbaTareG:"26", xray:"1 kg", handwrittenCode:"689029"},
 {customer:"ALDI", name:"ALDI Italian Pork & Beef Sausages", code:"FG3519", barcodeLast4:"3519", unitBarcode:"4061459653519", gtin:"4061459669558", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free", netWeight:"1 kg", waxPapers:"N", traySize:"9x7x60mm", trayColour:"Clear", unitsPerTray:"12", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"#107", cartonWeight:"6 kg", flu:"1947", t1:"985.000", t2:"970.000", bizerbaTareG:"26", xray:"1 kg", handwrittenCode:"631531"},
 {customer:"ALDI", name:"Aldi Specially Selected Pork & Pepper Gourmet Sausages", code:"FG5562", barcodeLast4:"5562", unitBarcode:"4088700075562", gtin:"4061463420961", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free", netWeight:"500g", waxPapers:"N", traySize:"8x6x40mm", trayColour:"Clear", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"MIDDLE", cartonCode:"#106", cartonWeight:"6 kg", flu:"964", t1:"485.000", t2:"470.000", bizerbaTareG:"16", xray:"Pork Pepper", handwrittenCode:"405882"},
 {customer:"ALDI", name:"Aldi Specially Selected Chicken, Fetta & Parsley Gourmet Sausages", code:"FG5579", barcodeLast4:"5579", unitBarcode:"4088700075579", gtin:"4061463420879", shelfLife:"BBD P+19", allergens:"Sulphites, Milk", claims:"Gluten Free", netWeight:"500g", waxPapers:"N", traySize:"8x6x40mm", trayColour:"Clear", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"MIDDLE", cartonCode:"#106", cartonWeight:"6 kg", flu:"1621", t1:"485.0", t2:"470.0", bizerbaTareG:"16", xray:"Chicken Fetta", handwrittenCode:"405883"},
 
+{customer:"ALDI", name:"Aldi Specially Selected Wagyu Beef Sausages", code:"FG5606", barcodeLast4:"5606", unitBarcode:"4061462685606", gtin:"4061463452696", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free", netWeight:"500g", waxPapers:"N", traySize:"8x6x40mm", trayColour:"Clear", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"MIDDLE", cartonCode:"#106", cartonWeight:"6.0 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Wagyu Beef"},
+{customer:"ALDI", name:"Aldi Specially Selected Lamb, Fetta & Rosemary Gourmet Sausages", code:"FG3896", barcodeLast4:"3896", unitBarcode:"4088700143896", gtin:"N/A", shelfLife:"UBD P+17", allergens:"Sulphites, Milk", claims:"Gluten Free", netWeight:"500g", waxPapers:"N", traySize:"8x6x40mm", trayColour:"Clear", unitsPerTray:"6", unitsPerCarton:"12", labelPlacement:"MIDDLE", cartonCode:"#107", cartonWeight:"6.0 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Lamb Fetta"},
+{customer:"ALDI", name:"ALDI Angus Beef Burgers", code:"FG2631", barcodeLast4:"2631", unitBarcode:"9339529002631", gtin:"9339529002631", shelfLife:"BBD P+20", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"300g", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Burger", unitsPerTray:"2", unitsPerCarton:"16", labelPlacement:"MIDDLE", cartonCode:"PK1299", cartonWeight:"4.8 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Angus Burger"},
 // ---- COLES ----
-{customer:"COLES", name:"Coles Beef Rissoles Classic", code:"FG7182", barcodeLast4:"7182", unitBarcode:"9310645177182", gtin:"19310645177189", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"No Added Hormones Beef", netWeight:"440g e", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear MAP Rissole", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035 NEW", cartonWeight:"2.64 kg", flu:"880", t1:"427.000", t2:"414.000", bizerbaTareG:"20", xray:"Rissoles"},
-{customer:"COLES", name:"Coles Chicken Burgers, Zucchini & Cheddar Cheese", code:"FG6798", barcodeLast4:"6798", unitBarcode:"9310645466798", gtin:"19310645466795", shelfLife:"BBD P+15", allergens:"Sulphites, Milk, Soy", claims:"RSPCA, Gluten Free", netWeight:"450g", waxPapers:"Y x2", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"2.70 kg", flu:"1890", t1:"436.500", t2:"421.000", bizerbaTareG:"20", xray:"Chicken Zucchini & Cheddar Cheese Burger"},
+{customer:"COLES", name:"Coles Beef Rissoles Classic", code:"FG7182", barcodeLast4:"7182", unitBarcode:"9310645177182", gtin:"19310645177189", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"No Added Hormones Beef", netWeight:"440g e", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear MAP Rissole", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035 NEW", cartonWeight:"2.64 kg", flu:"980", t1:"427.000", t2:"414.000", bizerbaTareG:"20", xray:"Rissoles"},
+{customer:"COLES", name:"Coles Chicken Burgers, Zucchini & Cheddar Cheese", code:"FG6798", barcodeLast4:"6798", unitBarcode:"9310645466798", gtin:"19310645466795", shelfLife:"BBD P+15", allergens:"Sulphites, Milk, Soy", claims:"RSPCA, Gluten Free", netWeight:"450g", waxPapers:"Y x2", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"2.70 kg", flu:"1890", t1:"436.500", t2:"423.000", bizerbaTareG:"20", xray:"Chicken Zucchini & Cheddar Cheese Burger"},
 {customer:"COLES", name:"Coles Beef and Pork Meatballs", code:"FG2825", barcodeLast4:"2825", unitBarcode:"9310645272825", gtin:"19310645272822", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"SSF Pork & No Added Hormone Beef, Gluten Free", netWeight:"560g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"28", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#86", cartonWeight:"3.36 kg", flu:"1586", t1:"545.000", t2:"530.000", bizerbaTareG:"32", xray:"Meatball 11x7"},
 {customer:"COLES", name:"Coles Beef and Thyme Burgers", code:"FG6249", barcodeLast4:"6249", unitBarcode:"9310645216249", gtin:"19310645216246", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"500g", waxPapers:"N", traySize:"9x5x50mm", trayColour:"Clear MAP", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"3.00 kg", flu:"1587", t1:"485.000", t2:"470.000", bizerbaTareG:"18", xray:"Beef & Thyme Burger"},
 {customer:"COLES", name:"Coles Beef Kebabs", code:"FG3829", barcodeLast4:"3829", unitBarcode:"9310645443829", gtin:"19310645443826", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#86", cartonWeight:"2.70 kg", flu:"1822", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Beef Kebab"},
-{customer:"COLES", name:"Coles Lamb Kebabs", code:"FG2087", barcodeLast4:"2087", unitBarcode:"9310645322087", gtin:"19310645322084", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#86", cartonWeight:"2.70 kg", flu:"1588", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Lamb Kebab"},
-{customer:"COLES", name:"Coles Beef Smash Burger", code:"FG4438", barcodeLast4:"4438", unitBarcode:"9310645504438", gtin:"19310645504435", shelfLife:"BBD P+19", allergens:"Sulphites, Soy, May Contain Milk", claims:"Gluten Free, No Added Hormone Beef", netWeight:"450g e", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear Burger", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035 NEW", cartonWeight:"2.70 kg", flu:"2205", t1:"436.500", t2:"423.000", bizerbaTareG:"20", xray:"Smash Beef Burger"},
+{customer:"COLES", name:"Coles Lamb Kebabs", code:"FG2087", barcodeLast4:"2087", unitBarcode:"9310645322087", gtin:"19310645322084", shelfLife:"BBD P+17", allergens:"Sulphites, Soy", claims:"Gluten Free", netWeight:"450g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#86", cartonWeight:"2.70 kg", flu:"1588", t1:"436.500", t2:"423.000", bizerbaTareG:"34", xray:"Lamb Kebab"},
+{customer:"COLES", name:"Coles Beef Smash Burger", code:"FG4438", barcodeLast4:"4438", unitBarcode:"9310645504438", gtin:"19310645504435", shelfLife:"BBD P+19", allergens:"Sulphites, Soy, May Contain Milk", claims:"Gluten Free, No Added Hormone Beef", netWeight:"450g e", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear Burger", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035 NEW", cartonWeight:"2.70 kg", flu:"2105", t1:"436.500", t2:"423.000", bizerbaTareG:"20", xray:"Smash Beef Burger"},
 {customer:"COLES", name:"Coles Beef Stacker Burger", code:"FG4421", barcodeLast4:"4421", unitBarcode:"9310645504421", gtin:"19310645504428", shelfLife:"BBD P+19", allergens:"Sulphites, Soy, May Contain Milk", claims:"Gluten Free, No Added Hormone Beef", netWeight:"500g e", waxPapers:"Y x6", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035 NEW", cartonWeight:"3.00 kg", flu:"2103", t1:"485.000", t2:"470.000", bizerbaTareG:"22", xray:"Stacker Beef Burger"},
 {customer:"COLES", name:"Coles Classic Beef Burger", code:"FG1998", barcodeLast4:"1998", unitBarcode:"9310645321998", gtin:"19310645321995", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"500g", waxPapers:"N", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"3.00 kg", flu:"977", t1:"485.000", t2:"470.000", bizerbaTareG:"18", xray:"Classic Beef"},
-{customer:"COLES", name:"Coles Finest Beef Brisket Burger", code:"FG6232", barcodeLast4:"6232", unitBarcode:"9310645216232", gtin:"19310645216239", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"600g", waxPapers:"N", traySize:"262x150x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"#86", cartonWeight:"3.60 kg", flu:"1809", t1:"585.000", t2:"570.000", bizerbaTareG:"23", xray:"Brisket Burger"},
-{customer:"COLES", name:"Coles Finest Meatballs with Australian Pinot & Roasted Garlic", code:"FG4785", barcodeLast4:"4785", unitBarcode:"9310645484785", gtin:"19310645484782", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"450g", waxPapers:"N", traySize:"9x7x45mm", trayColour:"Clear Meatball", unitsPerTray:"12", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035", cartonWeight:"2.70 kg", flu:"1871", t1:"485.000", t2:"470.000", bizerbaTareG:"18", xray:"Finest Meatballs"},
+{customer:"COLES", name:"Coles Finest Beef Brisket Burger", code:"FG6232", barcodeLast4:"6232", unitBarcode:"9310645216232", gtin:"19310645216239", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"600g", waxPapers:"N", traySize:"262x150x40mm", trayColour:"Clear MAP", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"#86", cartonWeight:"3.60 kg", flu:"1603", t1:"585.000", t2:"570.000", bizerbaTareG:"23", xray:"Brisket Burger"},
+{customer:"COLES", name:"Coles Finest Meatballs with Australian Pinot & Roasted Garlic", code:"FG4785", barcodeLast4:"4785", unitBarcode:"9310645484785", gtin:"19310645484782", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"450g", waxPapers:"N", traySize:"9x7x45mm", trayColour:"Clear Meatball", unitsPerTray:"12", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37 PK1035", cartonWeight:"2.70 kg", flu:"1871", t1:"485.000", t2:"470.000", bizerbaTareG:"<24", xray:"Finest Meatballs"},
 {customer:"COLES", name:"Coles Finest Beef Thick & Juicy Burger", code:"FG3219", barcodeLast4:"3219", unitBarcode:"9310645363219", gtin:"19310645363216", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free, No Added Hormone Beef", netWeight:"300g", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Finest Tray", unitsPerTray:"2", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"#PK1295", cartonWeight:"1.80 kg", flu:"1872", t1:"291.000", t2:"282.000", bizerbaTareG:"18", xray:"Thick & Juicy Burger"},
 {customer:"COLES", name:"Coles Finest Mediterranean Lamb Burger", code:"FG4452", barcodeLast4:"4452", unitBarcode:"9310645504452", gtin:"19310645504459", shelfLife:"BBD P+19", allergens:"Contains Sulphites, May Contain Milk, Soy", claims:"Gluten Free", netWeight:"300g e", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Burger", unitsPerTray:"2", unitsPerCarton:"6", labelPlacement:"MIDDLE", cartonCode:"PK1295 Coles Finest Carton (No Vents)", cartonWeight:"1.80 kg", flu:"2014", t1:"291.000", t2:"282.000", bizerbaTareG:"18", xray:"Lamb Burger"},
 {customer:"COLES", name:"Graze Grass Fed Beef Meatballs", code:"FG6277", barcodeLast4:"6277", unitBarcode:"9310645176277", gtin:"19310645176274", shelfLife:"BBD P+19", allergens:"Sulphites, Soy", claims:"Grass Fed", netWeight:"420g", waxPapers:"N", traySize:"9x7x45mm", trayColour:"Clear Meatball", unitsPerTray:"12", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"2.52 kg", flu:"969", t1:"407.400", t2:"394.800", bizerbaTareG:"24", xray:"Meatballs 9x7"},
 {customer:"COLES", name:"Graze Grass Fed Beef Burgers", code:"FG5092", barcodeLast4:"5092", unitBarcode:"9310645115092", gtin:"19310645115099", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Grass Fed", netWeight:"500g", waxPapers:"N", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"3.00 kg", flu:"979", t1:"485.000", t2:"470.000", bizerbaTareG:"18", xray:"Graze Beef"},
-{customer:"COLES", name:"QuiteLike Garlic & Thyme Meatballs", code:"QL0001", barcodeLast4:"1", unitBarcode:"—", gtin:"—", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free, No Added Hormone Beef", netWeight:"500g", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear Meatball", unitsPerTray:"6", unitsPerCarton:"4", labelPlacement:"RIGHT", cartonCode:"#PK1295", cartonWeight:"2.00 kg", flu:"1871", t1:"485.000", t2:"470.000", bizerbaTareG:"20", xray:"Finest Meatballs"},
-{customer:"COLES", name:"QuiteLike Thick & Juicy Burger", code:"QL0002", barcodeLast4:"2", unitBarcode:"—", gtin:"—", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free, No Added Hormone Beef", netWeight:"300g", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Finest Tray", unitsPerTray:"2", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#PK1295", cartonWeight:"1.80 kg", flu:"1872", t1:"291.000", t2:"282.000", bizerbaTareG:"18", xray:"Thick & Juicy Burger"}
+{customer:"COLES", name:"QuiteLike Garlic & Thyme Meatballs", code:"QL0001", barcodeLast4:"1", unitBarcode:"—", gtin:"—", shelfLife:"BBD P+17", allergens:"Sulphites, Soy", claims:"Gluten Free, No Added Hormone Beef", netWeight:"500g", waxPapers:"N", traySize:"9x7x40mm", trayColour:"Clear Meatball", unitsPerTray:"6", unitsPerCarton:"4", labelPlacement:"RIGHT", cartonCode:"#PK1295", cartonWeight:"2.00 kg", flu:"1871", t1:"485.000", t2:"470.000", bizerbaTareG:"20", xray:"Finest Meatballs"},
+{customer:"COLES", name:"QuiteLike Thick & Juicy Burger", code:"QL0002", barcodeLast4:"2", unitBarcode:"—", gtin:"—", shelfLife:"BBD P+17", allergens:"Sulphites", claims:"Gluten Free, No Added Hormone Beef", netWeight:"300g", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Finest Tray", unitsPerTray:"2", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#PK1295", cartonWeight:"1.80 kg", flu:"1872", t1:"291.000", t2:"282.000", bizerbaTareG:"18", xray:"Thick & Juicy Burger"},
+{customer:"COLES", name:"Coles Chicken and Cheese Burgers", code:"FG3212", barcodeLast4:"3212", unitBarcode:"9310645403212", gtin:"19310645403219", shelfLife:"BBD P+15", allergens:"Sulphites, Milk", claims:"RSPCA, Gluten Free", netWeight:"450g", waxPapers:"Y", traySize:"9x7x40mm", trayColour:"Clear Rissole", unitsPerTray:"6", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"2.70 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Chicken & Cheese Burger"},
+{customer:"COLES", name:"Coles Chicken Meatballs", code:"FG6743", barcodeLast4:"6743", unitBarcode:"9310645466743", gtin:"19310645466740", shelfLife:"BBD P+15", allergens:"Sulphites", claims:"RSPCA, Gluten Free", netWeight:"560g", waxPapers:"N", traySize:"11x7x40mm", trayColour:"Meatball Tray (28 Dimple Tray)", unitsPerTray:"28", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#87", cartonWeight:"3.36 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Meatball 11x7"},
+{customer:"COLES", name:"Coles Finest Beef Hot & Spicy Burger", code:"FG3202", barcodeLast4:"3202", unitBarcode:"9310645363202", gtin:"19310645363209", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free, No Added Hormone Beef", netWeight:"300g", waxPapers:"N", traySize:"9x5x30mm", trayColour:"Clear Finest Tray", unitsPerTray:"2", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#PK1295", cartonWeight:"1.80 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Hot & Spicy Burger"},
+{customer:"COLES", name:"Coles Lamb Burgers with Rosemary & Garlic", code:"FG3196", barcodeLast4:"3196", unitBarcode:"9310645363196", gtin:"19310645363193", shelfLife:"BBD P+19", allergens:"Sulphites", claims:"Gluten Free", netWeight:"400g", waxPapers:"N", traySize:"9x5x50mm", trayColour:"Clear Burger", unitsPerTray:"4", unitsPerCarton:"6", labelPlacement:"RIGHT", cartonCode:"#37", cartonWeight:"2.40 kg", flu:"—", t1:"—", t2:"—", bizerbaTareG:"—", xray:"Lamb Burger"},
 ];
 
 const search = document.getElementById('search');
 const suggestions = document.getElementById('suggestions');
 const main = document.getElementById('main');
+
+function esc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ---- Products added in the app (persisted in this browser via localStorage) ----
+const CUSTOM_KEY = 'customProducts_v1';
+
+function loadCustomProducts(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(CUSTOM_KEY));
+    return Array.isArray(arr) ? arr : [];
+  } catch(e){ return []; }
+}
+
+function saveCustomProducts(list){
+  try{
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    return true;
+  } catch(e){ return false; }
+}
+
+loadCustomProducts().forEach(cp=>{
+  if(cp && cp.code && cp.name && cp.customer && !products.some(p=>p.code===cp.code)){
+    products.push({...cp, isCustom:true});
+  }
+});
 
 products.forEach((p,i)=>p.__idx=i);
 
@@ -290,6 +341,60 @@ function applyOverrides(){
 
 const ORIGINAL_PRODUCTS = products.map(p=>({...p}));
 applyOverrides();
+
+function cleanCustomProduct(cp){
+  const clean = {customer:String(cp.customer==null?'':cp.customer).trim(), code:String(cp.code==null?'':cp.code).trim()};
+  EDITABLE_FIELDS_META.forEach(f=>{
+    clean[f.key] = cp[f.key]==null ? '' : String(cp[f.key]).trim();
+  });
+  return clean;
+}
+
+// Adds a brand-new product (caller has already checked the code is unique). Returns the live product object.
+function addCustomProduct(obj){
+  const clean = cleanCustomProduct(obj);
+  const list = loadCustomProducts();
+  list.push(clean);
+  const saved = saveCustomProducts(list);
+  const p = {...clean, isCustom:true, __idx:products.length};
+  products.push(p);
+  ORIGINAL_PRODUCTS.push({...p});
+  return {product:p, saved:saved};
+}
+
+// Used by import: adds a new custom product or refreshes an existing custom one. Never touches built-in products.
+function upsertCustomProduct(cp){
+  const clean = cleanCustomProduct(cp);
+  if(!clean.customer || !clean.code || !clean.name) return false;
+  const existing = products.find(p=>p.code===clean.code);
+  if(existing && !existing.isCustom) return false;
+  const list = loadCustomProducts();
+  const i = list.findIndex(x=>x.code===clean.code);
+  if(i>=0) list[i] = clean; else list.push(clean);
+  saveCustomProducts(list);
+  if(existing){
+    Object.assign(existing, clean);
+    const oi = ORIGINAL_PRODUCTS.findIndex(x=>x.code===clean.code);
+    if(oi>=0) ORIGINAL_PRODUCTS[oi] = {...existing};
+  } else {
+    const p = {...clean, isCustom:true, __idx:products.length};
+    products.push(p);
+    ORIGINAL_PRODUCTS.push({...p});
+  }
+  return true;
+}
+
+function deleteCustomProduct(p){
+  saveCustomProducts(loadCustomProducts().filter(x=>x.code!==p.code));
+  const o = loadOverrides();
+  delete o[p.code];
+  saveOverrides(o);
+  const i = products.findIndex(x=>x.code===p.code);
+  if(i>=0) products.splice(i,1);
+  const oi = ORIGINAL_PRODUCTS.findIndex(x=>x.code===p.code);
+  if(oi>=0) ORIGINAL_PRODUCTS.splice(oi,1);
+  products.forEach((q,k)=>q.__idx=k);
+}
 
 // ---- Export / Import ----
 function getExportColumns(){
@@ -322,12 +427,14 @@ function downloadBlob(content, filename, mime){
 
 function exportJSON(){
   const overrides = loadOverrides();
+  const customProducts = loadCustomProducts();
   const payload = {
     exportedAt: new Date().toISOString(),
-    overrides: overrides
+    overrides: overrides,
+    customProducts: customProducts
   };
   downloadBlob(JSON.stringify(payload, null, 2), 'product-lookup-overrides.json', 'application/json');
-  showSyncStatus('Exported JSON with ' + Object.keys(overrides).length + ' edited product(s).');
+  showSyncStatus('Exported JSON with ' + Object.keys(overrides).length + ' edited and ' + customProducts.length + ' added product(s).');
 }
 
 function exportExcel(){
@@ -353,7 +460,13 @@ function importJSONFile(file){
   reader.onload = ()=>{
     try{
       const parsed = JSON.parse(reader.result);
-      const incoming = parsed.overrides || parsed; // accept either wrapped or raw overrides object
+      const wrapped = !!(parsed && (parsed.overrides || parsed.customProducts));
+      const incoming = wrapped ? (parsed.overrides || {}) : parsed; // accept wrapped export or a raw overrides object
+      const incomingCustom = wrapped && Array.isArray(parsed.customProducts) ? parsed.customProducts : [];
+
+      let added = 0;
+      incomingCustom.forEach(cp=>{ if(cp && upsertCustomProduct(cp)) added++; });
+
       const current = loadOverrides();
       let count = 0;
       Object.keys(incoming).forEach(code=>{
@@ -363,7 +476,7 @@ function importJSONFile(file){
       saveOverrides(current);
       applyOverrides();
       renderBrowseList();
-      showSyncStatus('Imported edits for ' + count + ' product(s) from JSON.');
+      showSyncStatus('Imported edits for ' + count + ' product(s) and ' + added + ' added product(s) from JSON.');
     } catch(e){
       showSyncStatus('Could not read that JSON file.', true);
     }
@@ -388,11 +501,18 @@ function importExcelFile(file){
 
       const current = loadOverrides();
       let count = 0;
+      let added = 0;
       rows.forEach(row=>{
         const code = (row['Farm Foods Product Code'] || '').toString().trim();
         if(!code) return;
         const match = products.find(p=>p.code===code);
-        if(!match) return;
+        if(!match){
+          // unknown code: treat the row as a new product (needs Customer + Product Name)
+          const fresh = {customer:(row['Customer']||'').toString(), code:code};
+          EDITABLE_FIELDS_META.forEach(f=>{ fresh[f.key] = (row[f.label]==null ? '' : row[f.label]).toString(); });
+          if(upsertCustomProduct(fresh)) added++;
+          return;
+        }
         const updated = {};
         EDITABLE_FIELDS_META.forEach(f=>{
           if(row[f.label] !== undefined && row[f.label] !== ''){
@@ -407,7 +527,7 @@ function importExcelFile(file){
       saveOverrides(current);
       applyOverrides();
       renderBrowseList();
-      showSyncStatus('Imported edits for ' + count + ' product(s) from Excel.');
+      showSyncStatus('Imported edits for ' + count + ' product(s) and added ' + added + ' new product(s) from Excel.');
     } catch(e){
       showSyncStatus('Could not read that Excel file.', true);
     }
@@ -461,17 +581,22 @@ function productRowHTML(p){
     <button type="button" class="product-row" data-idx="${p.__idx}">
       <span class="icon">${productIcon(p.name)}</span>
       <span class="info">
-        <span class="name">${p.name}</span>
-        <span class="sub">${p.netWeight} · ${p.code}</span>
+        <span class="name">${esc(p.name)}</span>
+        <span class="sub">${p.netWeight ? esc(p.netWeight) + ' · ' : ''}${esc(p.code)}</span>
       </span>
       <span class="arrow">›</span>
     </button>`;
 }
 
+const ADD_BUTTON_HTML = '<button type="button" class="add-btn" id="addBtn">＋ Add new product</button>';
+
 function renderBrowseList(){
   const groups = groupByCustomer(products);
-  const order = CUSTOMER_ORDER.filter(c=>groups[c]);
-  main.innerHTML = order.map(customer=>{
+  const order = [
+    ...CUSTOMER_ORDER.filter(c=>groups[c]),
+    ...Object.keys(groups).filter(c=>!CUSTOMER_ORDER.includes(c))
+  ];
+  main.innerHTML = ADD_BUTTON_HTML + order.map(customer=>{
     const items = groups[customer];
     const note = GROUP_NOTES[customer];
 
@@ -494,10 +619,10 @@ function renderBrowseList(){
     }
 
     return `
-      <div class="group collapsed" data-customer="${customer}">
-        <div class="group-head" data-toggle="${customer}">
+      <div class="group collapsed" data-customer="${esc(customer)}">
+        <div class="group-head" data-toggle="${esc(customer)}">
           <span class="chevron">▾</span>
-          <span class="badge ${customer.toLowerCase()}">${customer}</span>
+          <span class="badge ${esc(customer.toLowerCase().replace(/[^a-z0-9]+/g,'-'))}">${esc(customer)}</span>
           <span class="count">${items.length} product${items.length===1?'':'s'}</span>
         </div>
         ${note ? `<div class="group-note">${note}</div>` : ''}
@@ -512,6 +637,7 @@ function renderBrowseList(){
       h.closest('.group').classList.toggle('collapsed');
     });
   });
+  document.getElementById('addBtn').addEventListener('click', ()=>renderAddForm());
   main.querySelectorAll('.product-row').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       render(products[btn.getAttribute('data-idx')]);
@@ -551,7 +677,7 @@ function showSuggestions(list){
     return;
   }
   suggestions.innerHTML = list.map(p =>
-    `<button type="button" data-idx="${p.__idx}"><span class="tag">${p.customer}</span>${p.name}</button>`
+    `<button type="button" data-idx="${p.__idx}"><span class="tag">${esc(p.customer)}</span>${esc(p.name)}</button>`
   ).join('');
   suggestions.classList.add('open');
 }
@@ -613,7 +739,7 @@ function calcBBD(p){
 }
 
 function field(label, value){
-  return `<div class="field"><div class="label">${label}</div><div class="value">${value||'—'}</div></div>`;
+  return `<div class="field"><div class="label">${label}</div><div class="value">${value ? esc(value) : '—'}</div></div>`;
 }
 
 const EDITABLE_FIELDS_META = [
@@ -641,6 +767,74 @@ const EDITABLE_FIELDS_META = [
   {key:'handwrittenCode', label:'Handwritten Reference Code'}
 ];
 
+const ADD_PLACEHOLDERS = {
+  shelfLife:'e.g. BBD P+19', netWeight:'e.g. 450g', cartonWeight:'e.g. 5.4 kg',
+  unitsPerTray:'e.g. 4', unitsPerCarton:'e.g. 6', waxPapers:'Y or N', traySize:'e.g. 9x5x50mm'
+};
+
+function renderAddForm(){
+  const customers = Array.from(new Set(products.map(p=>p.customer)));
+  main.innerHTML = `
+    <button type="button" class="back-btn" id="backBtn">← All products</button>
+    <div class="card">
+      <div class="card-head"><div><h2>Add new product</h2></div></div>
+      <div class="edit-note">Saved on this device/browser. Use Export JSON or Excel to back it up or share it. Fields marked * are required — anything else can be left blank and filled in later with Edit.</div>
+      <div class="form-error" id="formError"></div>
+      <div class="grid">
+        <div class="field edit-field">
+          <div class="label">Customer *</div>
+          <input type="text" id="newCustomer" list="customerList" placeholder="ALDI, COLES or a new customer" autocomplete="off">
+          <datalist id="customerList">${customers.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+        </div>
+        <div class="field edit-field">
+          <div class="label">Farm Foods Product Code *</div>
+          <input type="text" id="newCode" placeholder="e.g. FG1234" autocomplete="off">
+        </div>
+        ${EDITABLE_FIELDS_META.map(f=>`
+          <div class="field edit-field">
+            <div class="label">${esc(f.label)}${f.key==='name' ? ' *' : ''}</div>
+            <input type="text" data-new-key="${f.key}" placeholder="${esc(ADD_PLACEHOLDERS[f.key]||'')}">
+          </div>
+        `).join('')}
+      </div>
+      <div class="edit-actions">
+        <button type="button" class="btn-save" id="saveNewBtn">＋ Add product</button>
+        <button type="button" class="btn-cancel" id="cancelNewBtn">Cancel</button>
+      </div>
+    </div>`;
+
+  const errEl = document.getElementById('formError');
+  function showError(msg){
+    errEl.textContent = msg;
+    errEl.classList.add('show');
+    window.scrollTo(0,0);
+  }
+
+  document.getElementById('backBtn').addEventListener('click', renderBrowseList);
+  document.getElementById('cancelNewBtn').addEventListener('click', renderBrowseList);
+  document.getElementById('saveNewBtn').addEventListener('click', ()=>{
+    const fresh = {
+      customer: document.getElementById('newCustomer').value.trim(),
+      code: document.getElementById('newCode').value.trim()
+    };
+    main.querySelectorAll('[data-new-key]').forEach(input=>{
+      fresh[input.getAttribute('data-new-key')] = input.value.trim();
+    });
+
+    if(!fresh.customer) return showError('Please enter a customer.');
+    if(!fresh.code) return showError('Please enter the Farm Foods Product Code.');
+    if(!fresh.name) return showError('Please enter a product name.');
+    if(products.some(p=>p.code.toLowerCase()===fresh.code.toLowerCase())){
+      return showError('A product with code ' + fresh.code + ' already exists. Codes must be unique.');
+    }
+
+    const result = addCustomProduct(fresh);
+    render(result.product);
+    if(!result.saved) showSyncStatus('Added, but this browser blocked saving — export to keep it.', true);
+  });
+  window.scrollTo(0,0);
+}
+
 function render(p, editMode){
   const overrides = loadOverrides();
   const hasOverride = !!overrides[p.code];
@@ -655,17 +849,17 @@ function render(p, editMode){
       <div class="card">
         <div class="card-head">
           <div>
-            <span class="badge ${p.customer.toLowerCase()}">${p.customer}</span>
-            <h2>Editing: ${p.name}</h2>
+            <span class="badge ${esc(p.customer.toLowerCase().replace(/[^a-z0-9]+/g,'-'))}">${esc(p.customer)}</span>
+            <h2>Editing: ${esc(p.name)}</h2>
           </div>
         </div>
-        <div class="edit-note">Changes save automatically to this device/browser as you type. Farm Foods Product Code (${p.code}) can't be changed since it's used to identify the product.</div>
+        <div class="edit-note">Changes save automatically to this device/browser as you type. Farm Foods Product Code (${esc(p.code)}) can't be changed since it's used to identify the product.</div>
         <div class="autosave-status" id="autosaveStatus">No changes yet</div>
         <div class="grid">
           ${EDITABLE_FIELDS_META.map(f=>`
             <div class="field edit-field">
               <div class="label">${f.label}</div>
-              <input type="text" data-key="${f.key}" value="${(p[f.key]||'').toString().replace(/"/g,'&quot;')}">
+              <input type="text" data-key="${f.key}" value="${esc(p[f.key])}">
             </div>
           `).join('')}
         </div>
@@ -728,7 +922,11 @@ function render(p, editMode){
         delete allOverrides[p.code];
         saveOverrides(allOverrides);
         const original = ORIGINAL_PRODUCTS.find(op=>op.code===p.code);
-        if(original) Object.assign(p, original);
+        if(original){
+          const keepIdx = p.__idx;
+          Object.assign(p, original);
+          p.__idx = keepIdx;
+        }
         render(p, false);
       });
     }
@@ -741,13 +939,13 @@ function render(p, editMode){
     <div class="card">
       <div class="card-head">
         <div>
-          <span class="badge ${p.customer.toLowerCase()}">${p.customer}</span>
-          <h2>${p.name}</h2>
+          <span class="badge ${esc(p.customer.toLowerCase().replace(/[^a-z0-9]+/g,'-'))}">${esc(p.customer)}</span>
+          <h2>${esc(p.name)}</h2>
         </div>
-        ${p.handwrittenCode ? `<div class="hw-pill"><span class="hw-label">Handwritten Ref</span><span class="hw-value">${p.handwrittenCode}</span></div>` : ''}
+        ${p.handwrittenCode ? `<div class="hw-pill"><span class="hw-label">Handwritten Ref</span><span class="hw-value">${esc(p.handwrittenCode)}</span></div>` : ''}
       </div>
-      <div class="allergen-flag">⚠ Allergens: ${p.allergens}</div>
-      ${hasOverride ? `<div class="edited-flag">✎ This product has local edits</div>` : ''}
+      ${p.allergens ? `<div class="allergen-flag">⚠ Allergens: ${esc(p.allergens)}</div>` : ''}
+      ${p.isCustom ? `<div class="edited-flag">＋ Added on this device</div>` : (hasOverride ? `<div class="edited-flag">✎ This product has local edits</div>` : '')}
       <div class="bbd-calc">
         <div class="bbd-title">Calculate Best-Before Date</div>
         <div class="bbd-row">
@@ -778,11 +976,23 @@ function render(p, editMode){
         ${field("Bizerba Tare (g)", p.bizerbaTareG)}
         ${field("X-Ray/Metal Detector Program", p.xray)}
       </div>
-      <div class="note">Sourced from the QMx-004 Product Information &amp; Packaging Matrix and cross-checked (net weight × units/carton = carton weight) for consistency.</div>
+      <div class="note">${p.isCustom
+        ? 'Added manually in this app — not part of the QMx-004 matrix, so check it against your source before relying on it.'
+        : 'Sourced from the QMx-004 Product Information &amp; Packaging Matrix and cross-checked (net weight × units/carton = carton weight) for consistency.'}</div>
       <button type="button" class="edit-btn" id="editBtn">✎ Edit this product</button>
+      ${p.isCustom ? `<button type="button" class="delete-btn" id="deleteBtn">🗑 Delete this product</button>` : ''}
     </div>`;
 
   document.getElementById('editBtn').addEventListener('click', ()=>render(p, true));
+  if(p.isCustom){
+    document.getElementById('deleteBtn').addEventListener('click', ()=>{
+      if(!confirm('Delete "' + p.name + '"? This removes it from this device.')) return;
+      const name = p.name;
+      deleteCustomProduct(p);
+      renderBrowseList();
+      showSyncStatus('Deleted ' + name + '.');
+    });
+  }
 
   const dateInput = document.getElementById('prodDate');
   const today = new Date();
